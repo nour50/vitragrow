@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Buttons & links
+   ========================================================================== */
+.btn {
+  --btn-h: 56px;
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  min-height: var(--btn-h);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  letter-spacing: 0.005em;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: color var(--dur-3) var(--ease-out), border-color var(--dur-3) var(--ease-out);
+  cursor: pointer;
+  text-align: left;
+}
+
+.btn__label {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 1.5rem 1.35rem;
+  white-space: nowrap;
+}
+
+.btn__icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--btn-h);
+  flex: none;
+  border-left: 1px solid currentColor;
+  border-left-color: inherit;
+}
+
+.btn__icon svg {
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.btn:hover .btn__icon svg {
+  transform: translate(2px, -2px) rotate(45deg);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 700ms var(--ease-out);
+}
+
+.btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Primary: accent bar on dark, ink bar on light */
+.btn--primary {
+  background: var(--c-accent);
+  color: var(--c-ink);
+  border-color: var(--c-accent);
+}
+
+.btn--primary .btn__icon {
+  border-left-color: rgb(16 25 20 / 0.25);
+}
+
+.btn--primary::before {
+  background: var(--c-paper);
+}
+
+.theme-light .btn--primary,
+.theme-stone .btn--primary {
+  background: var(--c-ink);
+  color: var(--c-paper);
+  border-color: var(--c-ink);
+}
+
+.theme-light .btn--primary .btn__icon,
+.theme-stone .btn--primary .btn__icon {
+  border-left-color: rgb(245 245 239 / 0.25);
+}
+
+.theme-light .btn--primary::before,
+.theme-stone .btn--primary::before {
+  background: var(--c-accent);
+}
+
+.theme-light .btn--primary:hover,
+.theme-stone .btn--primary:hover {
+  color: var(--c-ink);
+}
+
+/* Ghost */
+.btn--ghost {
+  color: inherit;
+  border-color: var(--line-strong, rgb(245 245 239 / 0.4));
+}
+
+.btn--ghost .btn__icon {
+  border-left-color: var(--line-strong, rgb(245 245 239 / 0.4));
+}
+
+.btn--ghost::before {
+  background: var(--fg, var(--c-paper));
+}
+
+.btn--ghost:hover {
+  color: var(--bg, var(--c-ink));
+  border-color: var(--fg, var(--c-paper));
+}
+
+/* Text link with arrow */
+.btn--text {
+  --btn-h: 44px;
+  overflow: visible;
+  font-weight: 550;
+}
+
+.btn--text .btn__label {
+  padding: 0;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 100% 1px no-repeat;
+  transition: background-size var(--dur-3) var(--ease-out);
+}
+
+.btn--text:hover .btn__label {
+  background-size: 0% 1px;
+  background-position: 100% calc(100% - 10px);
+}
+
+.btn--text .btn__icon {
+  width: auto;
+  padding-left: 0.5rem;
+  border: 0;
+}
+
+.btn--text::before {
+  display: none;
+}
+
+/* Native buttons share the system */
+button.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.btn:disabled::before {
+  display: none;
+}
+
+@media (max-width: 399px) {
+  .btn__label {
+    padding-inline: 1.1rem 1rem;
+  }
+
+  .btn {
+    --btn-h: 52px;
+    font-size: 0.9rem;
+  }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+
+/* Arrow link (inline) */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.arrow-link svg {
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.arrow-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* Chips (filters, crop helper) */
+.crop-chip {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.875rem;
+  transition: background var(--dur-2), border-color var(--dur-2), color var(--dur-2);
+}
+
+.crop-chip:hover {
+  border-color: var(--fg);
+}
+
+.crop-chip.is-on {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-ink);
+}
+
+.crop-chip[aria-pressed='true'] {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-ink);
+}
+
+/* Square arrow cell used on cards */
+.rail__arrow {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--c-line-dark-strong);
+  transition: background var(--dur-3) var(--ease-out), color var(--dur-3), border-color var(--dur-3), transform var(--dur-3) var(--ease-out);
+}
